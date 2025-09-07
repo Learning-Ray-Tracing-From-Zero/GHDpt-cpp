@@ -1,10 +1,10 @@
-#include "utils/rtweekend.h"
+#include "./rtweekend.h"
 
-#include "utils/color.h"
-#include "utils/hittable_list.h"
-#include "primitives/sphere.h"
-#include "primitives/camera.h"
-#include "utils/material.h"
+#include "./color.h"
+#include "./hittable_list.h"
+#include "../primitives/sphere.h"
+#include "../primitives/camera.h"
+#include "./material.h"
 #include "scenes.h"
 #include "image.h"
 
@@ -50,7 +50,7 @@ public:
 		// double dist_to_focus = 12.0;
 		// double aperture = 0.1;
 		// double aspect_ratio = static_cast<double>(m_image_width) / static_cast<double>(m_image_height);
-		// m_camera = camera(lookfrom, lookat, vup, 19, aspect_ratio, aperture, dist_to_focus);		
+		// m_camera = camera(lookfrom, lookat, vup, 19, aspect_ratio, aperture, dist_to_focus);
 
 		reset();
 	}
@@ -81,11 +81,11 @@ public:
 
 		// Image
 		const int image_width = m_image_width;
-		const int image_height = m_image_height; 
+		const int image_height = m_image_height;
 		const auto aspect_ratio = static_cast<float>(image_width) / static_cast<float>(m_image_height);
 		const int samples_per_pixel = m_samples_per_pixel;
 		const int max_depth = m_max_depth;
-		
+
 		// Camera
 		m_camera = camera (lookfrom, lookat, vup, vfov, aspect_ratio, aperture, dist_to_focus);
 
@@ -147,9 +147,9 @@ public:
 			// this function averages the pixel_color based on the number of samples per pixel
 			// write_color(m_image, row, i, pixel_color, m_samples_per_pixel);
 			color current_color = m_image_raw.get_pixel(row, i);
-			m_image_raw.set_pixel(row, i, 
-				current_color.x() + pixel_color.x(), 
-				current_color.y() + pixel_color.y(), 
+			m_image_raw.set_pixel(row, i,
+				current_color.x() + pixel_color.x(),
+				current_color.y() + pixel_color.y(),
 				current_color.z() + pixel_color.z()
 			);
 		}
@@ -161,7 +161,7 @@ public:
 		std::cout << "Rendering iteration " << m_current_iteration << "/" << m_samples_per_pixel << std::endl;
 
 		// auto start_time = std::chrono::high_resolution_clock::now();
-		
+
 		// Create a vector of rows in reverse order using iota
 		std::vector<int> rows(m_image_height);
 		std::iota(rows.rbegin(), rows.rend(), 0);
@@ -170,9 +170,9 @@ public:
 			std::for_each(
 				std::execution::par,
 				rows.begin(),
-				rows.end(), 
-				[this](int row) { 
-					this->render_row(row); 
+				rows.end(),
+				[this](int row) {
+					this->render_row(row);
 				}
 			);
 		// }
